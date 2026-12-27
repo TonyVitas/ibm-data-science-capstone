@@ -1,0 +1,52 @@
+{
+  "dataset_part_1.csv": {
+    "url": "https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/IBM-DS0321EN-SkillsNetwork/datasets/dataset_part_1.csv",
+    "bytes": 11634,
+    "sha256": "606fecaf0209f41cc79aeb383b8519ba854bab8b198762952bf0c3c34e0c6c6f"
+  },
+  "dataset_part_2.csv": {
+    "url": "https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/IBM-DS0321EN-SkillsNetwork/datasets/dataset_part_2.csv",
+    "bytes": 12100,
+    "sha256": "176e74024eb330504fc392a2784dc0b25a605f5748d2f7df6d490f073c08edeb"
+  },
+  "dataset_part_3.csv": {
+    "url": "https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/IBM-DS0321EN-SkillsNetwork/datasets/dataset_part_3.csv",
+    "bytes": 31470,
+    "sha256": "cd88834e78fd23cca1500590092d91a9f29b5e5be1a9367f0c27ba48e2607f4c"
+  },
+  "spacex_launch_dash.csv": {
+    "url": "https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/IBM-DS0321EN-SkillsNetwork/datasets/spacex_launch_dash.csv",
+    "bytes": 2476,
+    "sha256": "e19fe7a7870631d66c9c08c57dea6306aa5d8f721bebe9edbaa3b4fc8419bfd2"
+  },
+  "spacex_launch_geo.csv": {
+    "url": "https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/IBM-DS0321EN-SkillsNetwork/datasets/spacex_launch_geo.csv",
+    "bytes": 7710,
+    "sha256": "7c901d477e8b7916d975bb5dced8f6e5ac0bd0121aa27f3796659a289eb7013a"
+  },
+  "API_call_spacex_api.json": {
+    "url": "https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/IBM-DS0321EN-SkillsNetwork/datasets/API_call_spacex_api.json",
+    "bytes": 269589,
+    "sha256": "a94498f2971099af19926d1b538e784803db3d88eeade9035639e088b0a8fe1e"
+  },
+  "Spacex.csv": {
+    "url": "https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/IBM-DS0321EN-SkillsNetwork/labs/module_2/data/Spacex.csv",
+    "bytes": 11928,
+    "sha256": "eab92c7d65e5c7e1eaf3177917283f8dc5ff5cafe5f286bac47e22c4024b997b"
+  },
+  "wikipedia.html": {
+    "url": "https://en.wikipedia.org/w/index.php?title=List_of_Falcon_9_and_Falcon_Heavy_launches&oldid=1027686922",
+    "bytes": 3373165,
+    "sha256": "cca4da0342d1ccffb4675869deae1f77c27868149bec32c1b90de2fb114ce697"
+  },
+  "osm_proximity.osm": {
+    "url": "https://api.openstreetmap.org/api/0.6/map?bbox=-80.603,28.545,-80.558,28.585",
+    "bytes": 3100317,
+    "sha256": "9889c07bc4b1fe34eb90eb80e82f25fa762e7d3ab152c4e456e15674f2e84349"
+  },
+  "natural_earth_countries.geojson": {
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson",
+    "bytes": 838726,
+    "sha256": "6866c877d39cba9c357620878839b336d569f8c662d3cfab4cb1dbe2d39c977f"
+  }
+}

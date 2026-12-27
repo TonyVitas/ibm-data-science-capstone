@@ -1,0 +1,263 @@
+[
+  {
+    "title": "Distinct sites",
+    "sql": "SELECT DISTINCT Launch_Site FROM spacex ORDER BY Launch_Site",
+    "columns": [
+      "Launch_Site"
+    ],
+    "rows": [
+      [
+        "CCAFS LC-40"
+      ],
+      [
+        "CCAFS SLC-40"
+      ],
+      [
+        "KSC LC-39A"
+      ],
+      [
+        "VAFB SLC-4E"
+      ]
+    ]
+  },
+  {
+    "title": "Five CCA records",
+    "sql": "SELECT Date, Booster_Version, Launch_Site FROM spacex WHERE Launch_Site LIKE 'CCA%' ORDER BY Date LIMIT 5",
+    "columns": [
+      "Date",
+      "Booster_Version",
+      "Launch_Site"
+    ],
+    "rows": [
+      [
+        "2010-06-04",
+        "F9 v1.0  B0003",
+        "CCAFS LC-40"
+      ],
+      [
+        "2010-12-08",
+        "F9 v1.0  B0004",
+        "CCAFS LC-40"
+      ],
+      [
+        "2012-05-22",
+        "F9 v1.0  B0005",
+        "CCAFS LC-40"
+      ],
+      [
+        "2012-10-08",
+        "F9 v1.0  B0006",
+        "CCAFS LC-40"
+      ],
+      [
+        "2013-03-01",
+        "F9 v1.0  B0007",
+        "CCAFS LC-40"
+      ]
+    ]
+  },
+  {
+    "title": "NASA (CRS) total",
+    "sql": "SELECT SUM(PAYLOAD_MASS__KG_) AS total_payload_kg FROM spacex WHERE TRIM(Customer)='NASA (CRS)'",
+    "columns": [
+      "total_payload_kg"
+    ],
+    "rows": [
+      [
+        45596
+      ]
+    ]
+  },
+  {
+    "title": "F9 v1.1 average",
+    "sql": "SELECT ROUND(AVG(PAYLOAD_MASS__KG_),2) AS avg_payload_kg FROM spacex WHERE Booster_Version LIKE 'F9 v1.1%'",
+    "columns": [
+      "avg_payload_kg"
+    ],
+    "rows": [
+      [
+        2534.67
+      ]
+    ]
+  },
+  {
+    "title": "First ground landing",
+    "sql": "SELECT MIN(Date) AS first_ground_landing FROM spacex WHERE TRIM(Landing_Outcome)='Success (ground pad)'",
+    "columns": [
+      "first_ground_landing"
+    ],
+    "rows": [
+      [
+        "2015-12-22"
+      ]
+    ]
+  },
+  {
+    "title": "Drone ship payload 4-6 t",
+    "sql": "SELECT DISTINCT Booster_Version, PAYLOAD_MASS__KG_ AS payload_kg FROM spacex WHERE TRIM(Landing_Outcome)='Success (drone ship)' AND PAYLOAD_MASS__KG_>4000 AND PAYLOAD_MASS__KG_<6000 ORDER BY payload_kg",
+    "columns": [
+      "Booster_Version",
+      "payload_kg"
+    ],
+    "rows": [
+      [
+        "F9 FT B1026",
+        4600
+      ],
+      [
+        "F9 FT B1022",
+        4696
+      ],
+      [
+        "F9 FT  B1031.2",
+        5200
+      ],
+      [
+        "F9 FT  B1021.2",
+        5300
+      ]
+    ]
+  },
+  {
+    "title": "Mission outcomes",
+    "sql": "SELECT CASE WHEN TRIM(Mission_Outcome) LIKE 'Success%' THEN 'Success' WHEN TRIM(Mission_Outcome) LIKE 'Failure%' THEN 'Failure' ELSE TRIM(Mission_Outcome) END AS mission_outcome, COUNT(*) AS missions FROM spacex GROUP BY 1 ORDER BY 2 DESC",
+    "columns": [
+      "mission_outcome",
+      "missions"
+    ],
+    "rows": [
+      [
+        "Success",
+        100
+      ],
+      [
+        "Failure",
+        1
+      ]
+    ]
+  },
+  {
+    "title": "Maximum payload boosters",
+    "sql": "SELECT DISTINCT Booster_Version, PAYLOAD_MASS__KG_ AS payload_kg FROM spacex WHERE PAYLOAD_MASS__KG_=(SELECT MAX(PAYLOAD_MASS__KG_) FROM spacex) ORDER BY Booster_Version",
+    "columns": [
+      "Booster_Version",
+      "payload_kg"
+    ],
+    "rows": [
+      [
+        "F9 B5 B1048.4",
+        15600
+      ],
+      [
+        "F9 B5 B1048.5",
+        15600
+      ],
+      [
+        "F9 B5 B1049.4",
+        15600
+      ],
+      [
+        "F9 B5 B1049.5",
+        15600
+      ],
+      [
+        "F9 B5 B1049.7 ",
+        15600
+      ],
+      [
+        "F9 B5 B1051.3",
+        15600
+      ],
+      [
+        "F9 B5 B1051.4",
+        15600
+      ],
+      [
+        "F9 B5 B1051.6",
+        15600
+      ],
+      [
+        "F9 B5 B1056.4",
+        15600
+      ],
+      [
+        "F9 B5 B1058.3 ",
+        15600
+      ],
+      [
+        "F9 B5 B1060.2 ",
+        15600
+      ],
+      [
+        "F9 B5 B1060.3",
+        15600
+      ]
+    ]
+  },
+  {
+    "title": "2015 drone failures",
+    "sql": "SELECT Date, Landing_Outcome, Booster_Version, Launch_Site FROM spacex WHERE Date LIKE '2015%' AND TRIM(Landing_Outcome)='Failure (drone ship)' ORDER BY Date",
+    "columns": [
+      "Date",
+      "Landing_Outcome",
+      "Booster_Version",
+      "Launch_Site"
+    ],
+    "rows": [
+      [
+        "2015-01-10",
+        "Failure (drone ship)",
+        "F9 v1.1 B1012",
+        "CCAFS LC-40"
+      ],
+      [
+        "2015-04-14",
+        "Failure (drone ship)",
+        "F9 v1.1 B1015",
+        "CCAFS LC-40"
+      ]
+    ]
+  },
+  {
+    "title": "Rank historical outcomes",
+    "sql": "SELECT TRIM(Landing_Outcome) AS landing_outcome, COUNT(*) AS records FROM spacex WHERE Date BETWEEN '2010-06-04' AND '2017-03-20' GROUP BY 1 ORDER BY 2 DESC,1",
+    "columns": [
+      "landing_outcome",
+      "records"
+    ],
+    "rows": [
+      [
+        "No attempt",
+        10
+      ],
+      [
+        "Failure (drone ship)",
+        5
+      ],
+      [
+        "Success (drone ship)",
+        5
+      ],
+      [
+        "Controlled (ocean)",
+        3
+      ],
+      [
+        "Success (ground pad)",
+        3
+      ],
+      [
+        "Failure (parachute)",
+        2
+      ],
+      [
+        "Uncontrolled (ocean)",
+        2
+      ],
+      [
+        "Precluded (drone ship)",
+        1
+      ]
+    ]
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "raw": 107,
+  "filtered": 90,
+  "matched_columns": [
+    "FlightNumber",
+    "Date",
+    "Flights",
+    "GridFins",
+    "Reused",
+    "Legs",
+    "LandingPad",
+    "Outcome"
+  ],
+  "cutoff": "2020-11-05",
+  "live_status": 522
+}

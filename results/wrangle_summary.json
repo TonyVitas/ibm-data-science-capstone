@@ -1,0 +1,16 @@
+{
+  "n": 90,
+  "success": 60,
+  "rate": 0.6666666666666666,
+  "null_landingpad": 26,
+  "outcome": {
+    "True ASDS": 41,
+    "None None": 19,
+    "True RTLS": 14,
+    "False ASDS": 6,
+    "True Ocean": 5,
+    "False Ocean": 2,
+    "None ASDS": 2,
+    "False RTLS": 1
+  }
+}
