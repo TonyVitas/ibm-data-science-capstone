@@ -177,7 +177,8 @@ from branca.element import Element
 osm=ET.parse(DATA/'osm_proximity.osm').getroot()
 osm_nodes={n.attrib['id']:(float(n.attrib['lat']),float(n.attrib['lon'])) for n in osm.findall('node')}
 def base_map(location,zoom,regional=False):
-    m=folium.Map(location=location,zoom_start=zoom,tiles=None)
+    m=folium.Map(location=location,zoom_start=zoom,tiles=None,max_zoom=19)
+    m.options['max_zoom']=19
     m.get_root().header.add_child(Element('<style>.leaflet-container{background:#dbeaf3!important}</style>'))
     if regional:
         gj=json.loads((DATA/'natural_earth_countries.geojson').read_text())

@@ -29,12 +29,12 @@ with sync_playwright() as p:
     ctx.route('**/*',external)
     page=ctx.new_page()
     page.on('pageerror',lambda e: print('PAGE ERROR',str(e),flush=True))
-    for f in ['sites','outcomes','proximity']:
+    for f in os.environ.get('MAPS','sites,outcomes,proximity').split(','):
         page.goto('http://127.0.0.1:8768/folium_'+f+'.html',wait_until='domcontentloaded',timeout=90000);page.wait_for_selector('.leaflet-container',timeout=30000)
         if f=='outcomes':
-            page.evaluate("""() => {let map=Object.values(window).find(v=>v instanceof L.Map);map.setView([28.5623,-80.5774],16); }""")
-            page.wait_for_timeout(500)
-            page.evaluate("""() => {let c=Object.values(window).find(v=>v instanceof L.MarkerClusterGroup); let clusters=[];c.eachLayer(l=>{let v=c.getVisibleParent(l); if(v&&v.spiderfy&&!clusters.includes(v))clusters.push(v)});clusters.sort((a,b)=>b.getChildCount()-a.getChildCount());if(clusters[0])clusters[0].spiderfy(); }""")
-        page.wait_for_timeout(1100);page.screenshot(path=str(S/f'folium_{f}.png'));print(f,'saved',flush=True)
+            page.evaluate("""() => {let map=Object.values(window).find(v=>v instanceof L.Map);map.setView([28.5623,-80.5774],19,{animate:false}); }""")
+            page.wait_for_timeout(1100)
+            page.evaluate("""() => {let c=Object.values(window).find(v=>v instanceof L.MarkerClusterGroup); let clusters=[];c.eachLayer(l=>{let v=c.getVisibleParent(l); if(v&&v.spiderfy&&!clusters.includes(v))clusters.push(v)});clusters.sort((a,b)=>b.getChildCount()-a.getChildCount());if(clusters[0]){clusters[0].spiderfy();} }""")
+        page.wait_for_timeout(1500);page.screenshot(path=str(S/f'folium_{f}.png'));print(f,'saved',flush=True)
     browser.close()
 server.shutdown()
